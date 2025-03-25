@@ -14,18 +14,18 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
+using System;
 
 namespace SweetSugar.Scripts.MapScripts
 {
     public interface IMapProgressManager
     {
         int LoadLevelStarsCount(int level);
-        void SaveLevelStarsCount(int level, int starsCount);
+        IEnumerator SaveLevelStarsCount(int level, int starsCount, Action<(int successCode, int currLevel, int currencyNum)> callback);
         void ClearLevelProgress(int level);
 
         int GetLastLevel();
         string GetLevelKey(int number);
         string GetScoreKey(int number);
-        void SaveLevelStarsCount(int level, int starsCount, int score);
     }
 }

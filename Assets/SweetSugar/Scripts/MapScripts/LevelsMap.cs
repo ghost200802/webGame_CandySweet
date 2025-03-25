@@ -127,12 +127,12 @@ namespace SweetSugar.Scripts.MapScripts
 
         public static void CompleteLevel(int number)
         {
-            CompleteLevelInternal(number, 1);
+            _instance.CompleteLevelInternal(number, 1);
         }
 
         public static void CompleteLevel(int number, int starsCount)
         {
-            CompleteLevelInternal(number, starsCount);
+            _instance.CompleteLevelInternal(number, starsCount);
         }
 
         internal static void OnLevelSelected(int number)
@@ -189,7 +189,7 @@ namespace SweetSugar.Scripts.MapScripts
 
         #endregion
 
-        private static void CompleteLevelInternal(int number, int starsCount)
+        private void CompleteLevelInternal(int number, int starsCount)
         {
             if (IsLevelLocked(number))
             {
@@ -203,10 +203,12 @@ namespace SweetSugar.Scripts.MapScripts
             {
                 int curStarsCount = _mapProgressManager.LoadLevelStarsCount(number);
                 int maxStarsCount = Mathf.Max(curStarsCount, starsCount);
-                _mapProgressManager.SaveLevelStarsCount(number, maxStarsCount);
 
-                if (_instance != null)
-                    _instance.UpdateMapLevels();
+                StartCoroutine(_mapProgressManager.SaveLevelStarsCount(number, maxStarsCount, (action) =>
+                {
+                    if (_instance != null)
+                        _instance.UpdateMapLevels();
+                }));
             }
         }
 
@@ -286,7 +288,7 @@ namespace SweetSugar.Scripts.MapScripts
                 //mapLevel.SolidStarsHoster.gameObject.SetActive(bEnabled);
             }
         }
-
+    
         public void SetStarsType(StarsType starsType)
         {
             StarsType = starsType;

@@ -10,7 +10,11 @@
 // // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 // // THE SOFTWARE.
 
+using System.Collections;
 using UnityEngine;
+using System;
+using UomaWeb;
+using UomaWeb.Models;
 
 namespace SweetSugar.Scripts.MapScripts
 {
@@ -46,23 +50,23 @@ namespace SweetSugar.Scripts.MapScripts
         public int LoadLevelStarsCount(int level)
         {
             if (level == 0) return 1;
-            
-            return PlayerPrefs.GetInt(GetLevelKey(level), 0);
+
+            var gameLevelData = GameHelper.GetLevelData(level);
+
+            return gameLevelData.IsComplete == 1 ? 3 : 0;
         }
 
-        public void SaveLevelStarsCount(int level, int starsCount)
+        public IEnumerator SaveLevelStarsCount(int level, int starsCount, Action<(int successCode, int currLevel, int currencyNum)> onComplete)
         {
             PlayerPrefs.SetInt(GetLevelKey(level), starsCount);
             if (GetLastLevel() < level) PlayerPrefs.SetInt("LastLevel", level);
             PlayerPrefs.Save();
-        }
 
-        public void SaveLevelStarsCount(int level, int starsCount, int score)
-        {
-            PlayerPrefs.SetInt(GetLevelKey(level), starsCount);
-            PlayerPrefs.SetInt(GetScoreKey(level), score);
-            if (GetLastLevel() < level) PlayerPrefs.SetInt("LastLevel", level);
-            PlayerPrefs.Save();
+            yield return UomaController.Instance.CompleteLevel(level, starsCount, 
+                (action) => 
+                {
+                    onComplete.Invoke((action.successCode, action.currLevel, action.currencyNum)); // 从回调参数解构元组字段
+                });
         }
 
         public void ClearLevelProgress(int level)
@@ -78,14 +82,6 @@ namespace SweetSugar.Scripts.MapScripts
             }
 
             return tempsaveCounter;
-        }
-
-        public void OpenAllLevels()
-        {
-            for (int i = 1; i < 1000; i++)
-            {
-                SaveLevelStarsCount(i, 3);
-            }
         }
     }
 }
