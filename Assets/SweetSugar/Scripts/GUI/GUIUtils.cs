@@ -33,15 +33,17 @@ namespace SweetSugar.Scripts.GUI
 
         public void StartGame()
         {
-            if (InitScript.lifes > 0 || DebugSettings.AI)
-            {
-                InitScript.Instance.SpendLife(1);
-                LevelManager.THIS.gameStatus = GameState.PrepareGame;
-            }
-            else
-            {
-                BuyLifeShop();
-            }
+            LevelManager.THIS.gameStatus = GameState.PrepareGame;
+            
+            // if (InitScript.lifes > 0 || DebugSettings.AI)
+            // {
+            //     InitScript.Instance.SpendLife(1);
+            //     LevelManager.THIS.gameStatus = GameState.PrepareGame;
+            // }
+            // else
+            // {
+            //     BuyLifeShop();
+            // }
 
         }
 

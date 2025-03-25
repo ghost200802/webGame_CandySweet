@@ -13,6 +13,9 @@
 #if GOOGLE_MOBILE_ADS
 using SweetSugar.Scripts.AdsEvents.GoogleRewardedAds;
 #endif
+using System;
+using System.Collections;
+using System.Threading.Tasks;
 using SweetSugar.Scripts.GUI;
 using SweetSugar.Scripts.GUI.BonusSpin;
 using SweetSugar.Scripts.GUI.Boost;
@@ -22,6 +25,7 @@ using SweetSugar.Scripts.MapScripts;
 using SweetSugar.Scripts.System;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UomaWeb;
 
 namespace SweetSugar.Scripts.Core
 {
@@ -97,21 +101,11 @@ namespace SweetSugar.Scripts.Core
             RestLifeTimer = PlayerPrefs.GetFloat("RestLifeTimer");
             DateOfExit = PlayerPrefs.GetString("DateOfExit", "");
             DebugLogKeeper.Init();
+            
+            
             Gems = PlayerPrefs.GetInt("Gems");
             lifes = PlayerPrefs.GetInt("Lifes");
-            if (PlayerPrefs.GetInt("Lauched") == 0)
-            {
-                //First lauching
-                lifes = CapOfLife;
-                PlayerPrefs.SetInt("Lifes", lifes);
-                Gems = FirstGems;
-                PlayerPrefs.SetInt("Gems", Gems);
-                PlayerPrefs.SetInt("Music", 1);
-                PlayerPrefs.SetInt("Sound", 1);
-
-                PlayerPrefs.SetInt("Lauched", 1);
-                PlayerPrefs.Save();
-            }
+            
 
             rate = Instantiate(Resources.Load("Prefabs/Rate")) as GameObject;
             rate.SetActive(false);
@@ -140,22 +134,48 @@ namespace SweetSugar.Scripts.Core
 
             currentReward = RewardsType.NONE;
         }
+
+        private void Start()
+        {
+            StartCoroutine(InitUomaData());
+        }
+
+        public IEnumerator InitUomaData()
+        {
+            yield return UomaController.Instance.GetVirtualCurrency((currency) => 
+            {
+                Gems = currency;
+            });
+            
+            if (PlayerPrefs.GetInt("Lauched") == 0)
+            {
+                //First lauching
+                lifes = CapOfLife;
+                PlayerPrefs.SetInt("Lifes", lifes);
+                PlayerPrefs.SetInt("Gems", Gems);
+                PlayerPrefs.SetInt("Music", 1);
+                PlayerPrefs.SetInt("Sound", 1);
+
+                PlayerPrefs.SetInt("Lauched", 1);
+                PlayerPrefs.Save();
+            }
+            else
+            {
+                PlayerPrefs.SetInt("Gems", Gems);
+                PlayerPrefs.Save();
+            }
+        }
         
         public void SaveLevelStarsCount(int level, int starsCount)
         {
             Debug.Log(string.Format("Stars count {0} of level {1} saved.", starsCount, level));
             PlayerPrefs.SetInt(GetLevelKey(level), starsCount);
-
         }
 
         private string GetLevelKey(int number)
         {
             return string.Format("Level.{0:000}.StarsCount", number);
         }
-
-
-
-
 
         public void ShowRate()
         {

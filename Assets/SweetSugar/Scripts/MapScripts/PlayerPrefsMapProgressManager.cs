@@ -46,6 +46,7 @@ namespace SweetSugar.Scripts.MapScripts
         public int LoadLevelStarsCount(int level)
         {
             if (level == 0) return 1;
+            
             return PlayerPrefs.GetInt(GetLevelKey(level), 0);
         }
 

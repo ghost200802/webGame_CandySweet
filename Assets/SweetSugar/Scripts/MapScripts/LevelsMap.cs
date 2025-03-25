@@ -11,16 +11,19 @@
 // // THE SOFTWARE.
 
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using SweetSugar.Scripts.Level;
 using SweetSugar.Scripts.System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UomaWeb;
 
 namespace SweetSugar.Scripts.MapScripts
 {
-    public class LevelsMap : MonoBehaviour {
+    public class LevelsMap : MonoBehaviour 
+    {
         public static LevelsMap _instance;
         public static IMapProgressManager _mapProgressManager = new PlayerPrefsMapProgressManager ();
 
@@ -68,23 +71,30 @@ namespace SweetSugar.Scripts.MapScripts
 
         public void Reset()
         {
-            UpdateMapLevels();
-            PlaceCharacterToLastUnlockedLevel();
-            int number = GetLastestReachedLevel();
-            if (number > 1 && CrosssceneData.win)
-                WalkToLevelInternal(number);
-            else TeleportToLevelInternal(number,true);
-            SetCameraToCharacter();
+            StartCoroutine(UpdateMapLevels());
         }
 
-        private void UpdateMapLevels()
+        private IEnumerator UpdateMapLevels()
         {
-            foreach (MapLevel mapLevel in GetMapLevels())
+            yield return UomaController.Instance.GetCurrentLevel((currentLevel) => 
             {
-                mapLevel.UpdateState(
-                    _mapProgressManager.LoadLevelStarsCount(mapLevel.Number),
-                    IsLevelLocked(mapLevel.Number));
-            }
+                foreach (MapLevel mapLevel in GetMapLevels())
+                {
+                    mapLevel.UpdateState(
+                        mapLevel.Number > currentLevel ? 0 : 3,
+                        mapLevel.Number > currentLevel
+                    // _mapProgressManager.LoadLevelStarsCount(mapLevel.Number),
+                    // IsLevelLocked(mapLevel.Number)
+                    );
+                }
+                
+                PlaceCharacterToLastUnlockedLevel();
+                int number = GetLastestReachedLevel();
+                if (number > 1 && CrosssceneData.win)
+                    WalkToLevelInternal(number);
+                else TeleportToLevelInternal(number,true);
+                SetCameraToCharacter();
+            });
         }
 
         private void PlaceCharacterToLastUnlockedLevel()
