@@ -25,6 +25,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using UomaWeb;
 #if UNITY_ADS
 using UnityEngine.Advertisements;
 #endif
@@ -552,16 +553,16 @@ namespace SweetSugar.Scripts.GUI
 
         #region boosts
 
-        public void BuyBoost(BoostType boostType, int price, int count, Action callback)
+        public IEnumerator BuyBoost(BoostType boostType, int price, int count, Action callback)
         {
             SoundBase.Instance.PlayOneShot(SoundBase.Instance.click);
             if (InitScript.Gems >= price)
             {
-                InitScript.Instance.SpendGems(price);
-                InitScript.Instance.BuyBoost(boostType, price, count);
-                callback?.Invoke();
-                //InitScript.Instance.SpendBoost(boostType);
-                CloseMenu();
+                yield return InitScript.Instance.BuyBoost(boostType, count, ()=>
+                {
+                    CloseMenu();
+                    callback?.Invoke();
+                });
             }
             else
             {

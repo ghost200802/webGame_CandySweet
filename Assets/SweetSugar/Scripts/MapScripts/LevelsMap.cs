@@ -54,7 +54,7 @@ namespace SweetSugar.Scripts.MapScripts
         }
 
         public void OnEnable () {
-            if (IsGenerated) {
+            if (IsGenerated && UomaController.Instance != null) {
                 Reset ();
             }
         }

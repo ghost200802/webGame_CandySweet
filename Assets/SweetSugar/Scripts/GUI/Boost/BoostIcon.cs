@@ -63,7 +63,6 @@ namespace SweetSugar.Scripts.GUI.Boost
             FindBoostProduct();
             ShowPlus(BoostCount() <= 0);
             boostCount.text = "" + PlayerPrefs.GetInt("" + type);
-
         }
 
         private void FindBoostProduct()
@@ -93,7 +92,6 @@ namespace SweetSugar.Scripts.GUI.Boost
                     LevelManager.THIS.ActivatedBoost = this;
                 else
                     Check(true);
-
             }
             else
             {
@@ -223,9 +221,6 @@ namespace SweetSugar.Scripts.GUI.Boost
         {
             plus?.gameObject.SetActive(show);
             counter?.gameObject.SetActive(!show);
-
         }
-
-
     }
 }

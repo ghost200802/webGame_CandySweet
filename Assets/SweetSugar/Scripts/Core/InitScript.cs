@@ -183,32 +183,32 @@ namespace SweetSugar.Scripts.Core
         }
 
 
-        public void ShowReward()
-        {
-            var reward = MenuReference.THIS.Reward.GetComponent<RewardIcon>();
-            if (currentReward == RewardsType.GetGems)
-            {
-                ShowGemsReward(rewardedGems);
-                MenuReference.THIS.GemsShop.GetComponent<AnimationEventManager>().CloseMenu();
-            }
-            else if (currentReward == RewardsType.GetLifes)
-            {
-                reward.SetIconSprite(1);
-                reward.gameObject.SetActive(true);
-                RestoreLifes();
-                MenuReference.THIS.LiveShop.GetComponent<AnimationEventManager>().CloseMenu();
-            }
-            else if (currentReward == RewardsType.GetGoOn)
-            {
-                MenuReference.THIS.PreFailed.GetComponent<AnimationEventManager>().GoOnFailed();
-            }
-            else if(currentReward == RewardsType.FreeAction)
-            {
-                MenuReference.THIS.BonusSpin.GetComponent<BonusSpin>().StartSpin();
-            }
-
-            currentReward = RewardsType.NONE;
-        }
+        // public void ShowReward()
+        // {
+        //     var reward = MenuReference.THIS.Reward.GetComponent<RewardIcon>();
+        //     if (currentReward == RewardsType.GetGems)
+        //     {
+        //         ShowGemsReward(rewardedGems);
+        //         MenuReference.THIS.GemsShop.GetComponent<AnimationEventManager>().CloseMenu();
+        //     }
+        //     else if (currentReward == RewardsType.GetLifes)
+        //     {
+        //         reward.SetIconSprite(1);
+        //         reward.gameObject.SetActive(true);
+        //         RestoreLifes();
+        //         MenuReference.THIS.LiveShop.GetComponent<AnimationEventManager>().CloseMenu();
+        //     }
+        //     else if (currentReward == RewardsType.GetGoOn)
+        //     {
+        //         MenuReference.THIS.PreFailed.GetComponent<AnimationEventManager>().GoOnFailed();
+        //     }
+        //     else if(currentReward == RewardsType.FreeAction)
+        //     {
+        //         MenuReference.THIS.BonusSpin.GetComponent<BonusSpin>().StartSpin();
+        //     }
+        //
+        //     currentReward = RewardsType.NONE;
+        // }
 
         public void ShowGemsReward(int amount)
         {
@@ -302,22 +302,35 @@ namespace SweetSugar.Scripts.Core
             //}
         }
 
-        public void BuyBoost(BoostType boostType, int price, int count)
+        public IEnumerator BuyBoost(BoostType boostType, int count, Action callback)
         {
-            PlayerPrefs.SetInt("" + boostType, PlayerPrefs.GetInt("" + boostType) + count);
-            PlayerPrefs.Save();
-#if PLAYFAB || GAMESPARKS
-            //NetworkManager.dataManager.SetBoosterData();
-#endif
+            yield return UomaController.Instance.BuyGameItem(boostType.ToString(), count, (result) =>
+            {
+                SoundBase.Instance.PlayOneShot(SoundBase.Instance.cash);
+                PlayerPrefs.SetInt("" + boostType, result.itemNum);
+                PlayerPrefs.SetInt("Gems", result.currencyNum);
+                PlayerPrefs.Save();
+                callback?.Invoke();
+            });
+            
+// #if PLAYFAB || GAMESPARKS
+//             //NetworkManager.dataManager.SetBoosterData();
+// #endif
+
         }
 
-        public void SpendBoost(BoostType boostType)
+        public IEnumerator SpendBoost(BoostType boostType, Action callback)
         {
-            PlayerPrefs.SetInt("" + boostType, PlayerPrefs.GetInt("" + boostType) - 1);
-            PlayerPrefs.Save();
-#if PLAYFAB || GAMESPARKS
-            //NetworkManager.dataManager.SetBoosterData();
-#endif
+            yield return UomaController.Instance.UseGameItem(boostType.ToString(), (result) =>
+            {
+                PlayerPrefs.SetInt("" + boostType, result.itemNum);
+                PlayerPrefs.Save();
+                callback?.Invoke();
+            });
+            
+// #if PLAYFAB || GAMESPARKS
+//             //NetworkManager.dataManager.SetBoosterData();
+// #endif
         }
 
         void OnApplicationPause(bool pauseStatus)

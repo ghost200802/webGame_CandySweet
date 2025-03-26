@@ -16,6 +16,7 @@ using SweetSugar.Scripts.Core;
 using SweetSugar.Scripts.Level;
 using TMPro;
 using UnityEngine;
+using UomaWeb;
 
 namespace SweetSugar.Scripts.GUI
 {
@@ -160,7 +161,7 @@ namespace SweetSugar.Scripts.GUI
 
             if (name == "Gems")
             {
-                txt.text = "" + InitScript.Gems;
+                txt.text = "" + GameDataManager.GetVirtualCurrency();
             }
 
             if (name == "TargetScore")

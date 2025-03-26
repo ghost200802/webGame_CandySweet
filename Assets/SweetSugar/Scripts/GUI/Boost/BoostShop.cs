@@ -14,6 +14,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using JetBrains.Annotations;
+using SweetSugar.Scripts.Core;
 using SweetSugar.Scripts.Localization;
 using TMPro;
 using UnityEngine;
@@ -82,7 +83,10 @@ namespace SweetSugar.Scripts.GUI.Boost
         {
             var count = int.Parse(button.transform.Find("Count").GetComponent<TextMeshProUGUI>().text.Replace("x", ""));
             var price = int.Parse(button.transform.Find("Price").GetComponent<TextMeshProUGUI>().text);
-            GetComponent<AnimationEventManager>().BuyBoost(boostType, price, count, callback);
+            StartCoroutine(GetComponent<AnimationEventManager>().BuyBoost(boostType, price, count, () =>
+            {
+                LevelManager.THIS.UnLockBoosts();
+            }));
         }
     }
 

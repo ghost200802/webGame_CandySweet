@@ -1,4 +1,4 @@
-﻿// // ©2015 - 2024 Candy Smith
+// // ©2015 - 2024 Candy Smith
 // // All rights reserved
 // // Redistribution of this software is strictly not allowed.
 // // Copy of this software can be obtained from unity asset store only.

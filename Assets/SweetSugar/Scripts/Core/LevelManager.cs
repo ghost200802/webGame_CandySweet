@@ -33,6 +33,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using UomaWeb;
 using Random = UnityEngine.Random;
 
 namespace SweetSugar.Scripts.Core
@@ -159,8 +160,7 @@ namespace SweetSugar.Scripts.Core
                 {
                     if (activatedBoost != null && gameStatus == GameState.Playing)
                     {
-                        InitScript.Instance.SpendBoost(activatedBoost.type);
-                        UnLockBoosts();
+                        StartCoroutine(InitScript.Instance.SpendBoost(activatedBoost.type, UnLockBoosts));
                     }
                 }
 
@@ -368,6 +368,7 @@ namespace SweetSugar.Scripts.Core
                         }
                         break;
                     case GameState.Playing://playing state
+                        //StartCoroutine(PreWinAnimationsCor());
                         StartCoroutine(AI.THIS.CheckPossibleCombines());
                         break;
                     case GameState.GameOver://game over
@@ -817,18 +818,12 @@ namespace SweetSugar.Scripts.Core
                 skipWin = false;
                 Destroy(tapToSkip);
             }
-            if (PlayerPrefs.GetInt($"Level.{currentLevel:000}.StarsCount", 0) < stars)
-                PlayerPrefs.SetInt($"Level.{currentLevel:000}.StarsCount", stars);
-            if (Score > PlayerPrefs.GetInt("Score" + currentLevel))
+
+            yield return UomaController.Instance.CompleteLevel(currentLevel, stars, (result) =>
             {
-                PlayerPrefs.SetInt("Score" + currentLevel, Score);
-            }
-            if(PlayerPrefs.GetInt("ReachedLevel") <= currentLevel)
-                PlayerPrefs.SetInt("ReachedLevel",currentLevel+1);
-            PlayerPrefs.Save();
-            if(Application.isEditor)
-                Debug.Log("Level " + currentLevel + " score " + Score + " stars " + stars);
-            CrosssceneData.win = true;
+                if(Application.isEditor)
+                    Debug.Log("Level " + currentLevel + " score " + Score + " stars " + stars);
+                CrosssceneData.win = true;
 #if PLAYFAB || GAMESPARKS
             NetworkManager.dataManager.SetPlayerScore(currentLevel, Score);
             NetworkManager.dataManager.SetPlayerLevel(currentLevel + 1);
@@ -837,7 +832,8 @@ namespace SweetSugar.Scripts.Core
               NetworkManager.dataManager.SetPlayerLevel(new EpsilonLevel(currentLevel, stars, Score));
 #endif
               
-            gameStatus = GameState.Win;
+                gameStatus = GameState.Win;
+            });
         }
 
         private IEnumerator PreWinLoop(int limit)
@@ -1185,53 +1181,54 @@ namespace SweetSugar.Scripts.Core
         /// </summary>
         private void SetPreBoosts()
         {
-            if (BoostPackage > 0)
-            {
-                InitScript.Instance.SpendBoost(BoostType.Packages);
-                foreach (var item in field.GetRandomItems(BoostPackage))
-                {
-                    item.NextType = ItemsTypes.PACKAGE;
-                    item.ChangeType(null, true, false);
-                }
-
-                BoostPackage = 0;
-            }
-
-            if (BoostColorfullBomb > 0)
-            {
-                InitScript.Instance.SpendBoost(BoostType.MulticolorCandy);
-                foreach (var item in field.GetRandomItems(BoostColorfullBomb))
-                {
-                    item.NextType = ItemsTypes.MULTICOLOR;
-                    item.ChangeType(null, true, false);
-                }
-
-                BoostColorfullBomb = 0;
-            }
-
-            if (BoostStriped > 0)
-            {
-                InitScript.Instance.SpendBoost(BoostType.Stripes);
-                foreach (var item in field.GetRandomItems(BoostStriped))
-                {
-                    item.NextType = (ItemsTypes)Random.Range(4, 6);
-                    item.ChangeType(null, true, false);
-                }
-
-                BoostStriped = 0;
-            }
-
-            if (BoostMarmalade > 0)
-            {
-                InitScript.Instance.SpendBoost(BoostType.Marmalade);
-                foreach (var item in field.GetRandomItems(BoostMarmalade))
-                {
-                    item.NextType = ItemsTypes.MARMALADE;
-                    item.ChangeType(null, true, false);
-                }
-
-                BoostStriped = 0;
-            }
+            // if (BoostPackage > 0)
+            // {
+            //     InitScript.Instance.SpendBoost(BoostType.Packages);
+            //     foreach (var item in field.GetRandomItems(BoostPackage))
+            //     {
+            //         item.NextType = ItemsTypes.PACKAGE;
+            //         item.ChangeType(null, true, false);
+            //     }
+            //
+            //     BoostPackage = 0;
+            // }
+            //
+            // if (BoostColorfullBomb > 0)
+            // {
+            //     InitScript.Instance.SpendBoost(BoostType.MulticolorCandy);
+            //     foreach (var item in field.GetRandomItems(BoostColorfullBomb))
+            //     {
+            //         item.NextType = ItemsTypes.MULTICOLOR;
+            //         item.ChangeType(null, true, false);
+            //     }
+            //
+            //     BoostColorfullBomb = 0;
+            // }
+            //
+            // if (BoostStriped > 0)
+            // {
+            //     InitScript.Instance.SpendBoost(BoostType.Stripes);
+            //     foreach (var item in field.GetRandomItems(BoostStriped))
+            //     {
+            //         item.NextType = (ItemsTypes)Random.Range(4, 6);
+            //         item.ChangeType(null, true, false);
+            //     }
+            //
+            //     BoostStriped = 0;
+            // }
+            //
+            // if (BoostMarmalade > 0)
+            // {
+            //     InitScript.Instance.SpendBoost(BoostType.Marmalade);
+            //     foreach (var item in field.GetRandomItems(BoostMarmalade))
+            //     {
+            //         item.NextType = ItemsTypes.MARMALADE;
+            //         item.ChangeType(null, true, false);
+            //     }
+            //
+            //     BoostStriped = 0;
+            // }
+            
         }
 
 
