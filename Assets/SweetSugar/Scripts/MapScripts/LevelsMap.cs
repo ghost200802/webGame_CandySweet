@@ -71,30 +71,38 @@ namespace SweetSugar.Scripts.MapScripts
 
         public void Reset()
         {
+            var completeLevel = PlayerPrefs.GetInt($"{UomaUtils.Token}.{UomaController.Instance.GameName}.CompleteLevel", 0);
+            SetCompleteLevel(completeLevel);
             StartCoroutine(UpdateMapLevels());
         }
 
         private IEnumerator UpdateMapLevels()
         {
-            yield return UomaController.Instance.GetCurrentLevel((currentLevel) => 
+            yield return UomaController.Instance.GetCompleteLevel((completeLevel) =>
             {
-                foreach (MapLevel mapLevel in GetMapLevels())
-                {
-                    mapLevel.UpdateState(
-                        mapLevel.Number > currentLevel ? 0 : 3,
-                        mapLevel.Number > currentLevel
+                SetCompleteLevel(completeLevel);
+            });
+        }
+
+        private void SetCompleteLevel(int completeLevel)
+        {
+            var currentLevel = completeLevel + 1;
+            foreach (MapLevel mapLevel in GetMapLevels())
+            {
+                mapLevel.UpdateState(
+                    mapLevel.Number > currentLevel - 1 ? 0 : 3,
+                    mapLevel.Number > currentLevel
                     // _mapProgressManager.LoadLevelStarsCount(mapLevel.Number),
                     // IsLevelLocked(mapLevel.Number)
-                    );
-                }
+                );
+            }
                 
-                PlaceCharacterToLastUnlockedLevel();
-                int number = GetLastestReachedLevel();
-                if (number > 1 && CrosssceneData.win)
-                    WalkToLevelInternal(number);
-                else TeleportToLevelInternal(number,true);
-                SetCameraToCharacter();
-            });
+            PlaceCharacterToLastUnlockedLevel();
+            int number = GetLastestReachedLevel();
+            if (number > 1 && CrosssceneData.win)
+                WalkToLevelInternal(number);
+            else TeleportToLevelInternal(number,true);
+            SetCameraToCharacter();
         }
 
         private void PlaceCharacterToLastUnlockedLevel()
