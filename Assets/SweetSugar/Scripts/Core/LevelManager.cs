@@ -308,9 +308,11 @@ namespace SweetSugar.Scripts.Core
                         // if (firstItemPrefab && firstItemPrefab.GetComponent<Item>() && !firstItemPrefab.GetComponent<ItemSimple>())
                         //     collectIngredients = true;
                         _colorGenerator = new ColorGenerator();
-                        GenerateLevel(_colorGenerator);
-                        levelLoaded = true;
-                        OnLevelLoaded?.Invoke();
+                        StartCoroutine(GenerateLevel(_colorGenerator, () =>
+                        {
+                            levelLoaded = true;
+                            OnLevelLoaded?.Invoke();
+                        }));
                         break;
                     case GameState.WaitForPopup://waiting for pre game banners
                         StopCoroutine(IdleItemsDirection());
@@ -630,7 +632,7 @@ namespace SweetSugar.Scripts.Core
         internal bool tutorialTime;
 
         //Generate loaded level
-        public void GenerateLevel(IColorGenerator colorGenerator)
+        public IEnumerator GenerateLevel(IColorGenerator colorGenerator, Action callback)
         {
             var fieldPos = new Vector3(-0.9f, 0, -10);
             var latestFieldPos = Vector3.right * ((GetLastSubLevel() - 1) * 10) + Vector3.back * 10;
@@ -655,7 +657,9 @@ namespace SweetSugar.Scripts.Core
                 transform.position = latestFieldPos + Vector3.right * 10 + Vector3.back * 10 - (Vector3)orientationGameCameraHandle.offsetFieldPosition;
             }
 
-            SetPreBoosts();
+            yield return SetPreBoosts();
+            
+            callback?.Invoke();
         }
 
         public bool animStarted;
@@ -1179,56 +1183,65 @@ namespace SweetSugar.Scripts.Core
         /// <summary>
         /// Place boosts in the field which bought before in Play menu
         /// </summary>
-        private void SetPreBoosts()
+        private IEnumerator SetPreBoosts()
         {
-            // if (BoostPackage > 0)
-            // {
-            //     InitScript.Instance.SpendBoost(BoostType.Packages);
-            //     foreach (var item in field.GetRandomItems(BoostPackage))
-            //     {
-            //         item.NextType = ItemsTypes.PACKAGE;
-            //         item.ChangeType(null, true, false);
-            //     }
-            //
-            //     BoostPackage = 0;
-            // }
-            //
-            // if (BoostColorfullBomb > 0)
-            // {
-            //     InitScript.Instance.SpendBoost(BoostType.MulticolorCandy);
-            //     foreach (var item in field.GetRandomItems(BoostColorfullBomb))
-            //     {
-            //         item.NextType = ItemsTypes.MULTICOLOR;
-            //         item.ChangeType(null, true, false);
-            //     }
-            //
-            //     BoostColorfullBomb = 0;
-            // }
-            //
-            // if (BoostStriped > 0)
-            // {
-            //     InitScript.Instance.SpendBoost(BoostType.Stripes);
-            //     foreach (var item in field.GetRandomItems(BoostStriped))
-            //     {
-            //         item.NextType = (ItemsTypes)Random.Range(4, 6);
-            //         item.ChangeType(null, true, false);
-            //     }
-            //
-            //     BoostStriped = 0;
-            // }
-            //
-            // if (BoostMarmalade > 0)
-            // {
-            //     InitScript.Instance.SpendBoost(BoostType.Marmalade);
-            //     foreach (var item in field.GetRandomItems(BoostMarmalade))
-            //     {
-            //         item.NextType = ItemsTypes.MARMALADE;
-            //         item.ChangeType(null, true, false);
-            //     }
-            //
-            //     BoostStriped = 0;
-            // }
+            if (BoostPackage > 0)
+            {
+                yield return InitScript.Instance.SpendBoost(BoostType.Packages, () =>
+                {
+                    foreach (var item in field.GetRandomItems(BoostPackage))
+                    {
+                        item.NextType = ItemsTypes.PACKAGE;
+                        item.ChangeType(null, true, false);
+                    }
             
+                    BoostPackage = 0;
+                });
+                
+            }
+            
+            if (BoostColorfullBomb > 0)
+            {
+                yield return InitScript.Instance.SpendBoost(BoostType.MulticolorCandy, () =>
+                {
+                    foreach (var item in field.GetRandomItems(BoostColorfullBomb))
+                    {
+                        item.NextType = ItemsTypes.MULTICOLOR;
+                        item.ChangeType(null, true, false);
+                    }
+            
+                    BoostColorfullBomb = 0;
+                });
+            }
+            
+            if (BoostStriped > 0)
+            {
+                yield return InitScript.Instance.SpendBoost(BoostType.Stripes, () =>
+                {
+                    foreach (var item in field.GetRandomItems(BoostStriped))
+                    {
+                        item.NextType = (ItemsTypes)Random.Range(4, 6);
+                        item.ChangeType(null, true, false);
+                    }
+            
+                    BoostStriped = 0;
+                });
+                
+            }
+            
+            if (BoostMarmalade > 0)
+            {
+                yield return InitScript.Instance.SpendBoost(BoostType.Marmalade, () =>
+                {
+                    foreach (var item in field.GetRandomItems(BoostMarmalade))
+                    {
+                        item.NextType = ItemsTypes.MARMALADE;
+                        item.ChangeType(null, true, false);
+                    }
+            
+                    BoostStriped = 0;
+                });
+            }
         }
 
 

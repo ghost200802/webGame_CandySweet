@@ -50,6 +50,8 @@ namespace SweetSugar.Scripts.GUI.Boost
         public TextMeshProUGUI boostName;
         private Action callback;
 
+        private bool doOnce = false;
+
         BoostType boostType;
 
         public List<BoostProduct> boostProducts = new List<BoostProduct>();
@@ -57,6 +59,7 @@ namespace SweetSugar.Scripts.GUI.Boost
 
         private void OnEnable()
         {
+            this.doOnce = true;
             foreach (var item in boostProducts.Select(i => i.boostIconObject))
             {
                 item.SetActive(false);
@@ -82,12 +85,16 @@ namespace SweetSugar.Scripts.GUI.Boost
         [UsedImplicitly]
         public void BuyBoost(GameObject button)
         {
-            var count = int.Parse(button.transform.Find("Count").GetComponent<TextMeshProUGUI>().text.Replace("x", ""));
-            var price = int.Parse(button.transform.Find("Price").GetComponent<TextMeshProUGUI>().text);
-            StartCoroutine(GetComponent<AnimationEventManager>().BuyBoost(boostType, price, count, () =>
+            if (this.doOnce)
             {
-                LevelManager.THIS.UnLockBoosts();
-            }));
+                var count = int.Parse(button.transform.Find("Count").GetComponent<TextMeshProUGUI>().text.Replace("x", ""));
+                var price = int.Parse(button.transform.Find("Price").GetComponent<TextMeshProUGUI>().text);
+                StartCoroutine(GetComponent<AnimationEventManager>().BuyBoost(boostType, price, count, () =>
+                {
+                    LevelManager.THIS.UnLockBoosts();
+                }));
+                this.doOnce = false;
+            }
         }
     }
 

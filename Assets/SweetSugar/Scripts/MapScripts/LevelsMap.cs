@@ -53,7 +53,13 @@ namespace SweetSugar.Scripts.MapScripts
             _instance = null;
         }
 
-        public void OnEnable () {
+        public void Start()
+        {
+            
+        }
+
+        public void OnEnable () 
+        {
             if (IsGenerated && UomaController.Instance != null) {
                 Reset ();
             }
@@ -90,7 +96,7 @@ namespace SweetSugar.Scripts.MapScripts
             foreach (MapLevel mapLevel in GetMapLevels())
             {
                 mapLevel.UpdateState(
-                    mapLevel.Number > currentLevel - 1 ? 0 : 3,
+                    GameHelper.GetLevelData(mapLevel.Number)?.GameLevelStar ?? 0,
                     mapLevel.Number > currentLevel
                     // _mapProgressManager.LoadLevelStarsCount(mapLevel.Number),
                     // IsLevelLocked(mapLevel.Number)
