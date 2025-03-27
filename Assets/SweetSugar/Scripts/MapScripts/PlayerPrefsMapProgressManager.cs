@@ -49,7 +49,7 @@ namespace SweetSugar.Scripts.MapScripts
 
         public int LoadLevelStarsCount(int level)
         {
-            if (level == 0) return 1;
+            if (level == 0 || !UomaDataManager.HasGameData()) return 1;
 
             var gameLevelData = GameHelper.GetLevelData(level);
 

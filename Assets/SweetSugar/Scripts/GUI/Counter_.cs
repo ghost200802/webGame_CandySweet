@@ -161,7 +161,7 @@ namespace SweetSugar.Scripts.GUI
 
             if (name == "Gems")
             {
-                txt.text = "" + GameDataManager.GetVirtualCurrency();
+                txt.text = "" + UomaDataManager.GetVirtualCurrency();
             }
 
             if (name == "TargetScore")
