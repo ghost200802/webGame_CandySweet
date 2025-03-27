@@ -75896,9 +75896,11 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - {m_Target: {fileID: 0}, m_TargetAssemblyTypeName: , m_MethodName: OnSpin, m_Mode: 1, m_Arguments: {m_ObjectArgument: {fileID: 0},
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine, m_IntArgument: 0,
-          m_FloatArgument: 0, m_StringArgument: , m_BoolArgument: 0}, m_CallState: 2}
-    m_CallsDirty: 1
+          m_ObjectArgumentAssemblyTypeName:
+          - UnityEngine.Object
+          - UnityEngine
+, m_IntArgument: 0, m_FloatArgument: 0, m_StringArgument: , m_BoolArgument: 0}, m_CallState: 2}
+  m_CallsDirty: 1
 --- !u!1 &1135014745
 GameObject:
   m_ObjectHideFlags: 0
@@ -105652,79 +105654,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1506025744}
   m_CullTransparentMesh: 0
---- !u!1001 &1507173843
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 557842544628091416, guid: e33ad7b766667404aa4a4a1f5450cde9,
-        type: 3}
-      propertyPath: gameName
-      value: CandySweet
-      objectReference: {fileID: 0}
-    - target: {fileID: 628209130422706568, guid: e33ad7b766667404aa4a4a1f5450cde9,
-        type: 3}
-      propertyPath: m_Name
-      value: UomaWeb
-      objectReference: {fileID: 0}
-    - target: {fileID: 8990676520231077655, guid: e33ad7b766667404aa4a4a1f5450cde9,
-        type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8990676520231077655, guid: e33ad7b766667404aa4a4a1f5450cde9,
-        type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8990676520231077655, guid: e33ad7b766667404aa4a4a1f5450cde9,
-        type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8990676520231077655, guid: e33ad7b766667404aa4a4a1f5450cde9,
-        type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8990676520231077655, guid: e33ad7b766667404aa4a4a1f5450cde9,
-        type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8990676520231077655, guid: e33ad7b766667404aa4a4a1f5450cde9,
-        type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8990676520231077655, guid: e33ad7b766667404aa4a4a1f5450cde9,
-        type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8990676520231077655, guid: e33ad7b766667404aa4a4a1f5450cde9,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8990676520231077655, guid: e33ad7b766667404aa4a4a1f5450cde9,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8990676520231077655, guid: e33ad7b766667404aa4a4a1f5450cde9,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: e33ad7b766667404aa4a4a1f5450cde9, type: 3}
 --- !u!1 &1512345531
 GameObject:
   m_ObjectHideFlags: 0
@@ -145661,4 +145590,3 @@ SceneRoots:
   - {fileID: 507287607}
   - {fileID: 885354530}
   - {fileID: 1930246258}
-  - {fileID: 1507173843}

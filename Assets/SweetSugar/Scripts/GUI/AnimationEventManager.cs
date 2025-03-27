@@ -458,9 +458,8 @@ namespace SweetSugar.Scripts.GUI
 
         public void BuyGems()
         {
-
-            SoundBase.Instance.PlayOneShot(SoundBase.Instance.click);
-            MenuReference.THIS.GemsShop.gameObject.SetActive(true);
+            // SoundBase.Instance.PlayOneShot(SoundBase.Instance.click);
+            // MenuReference.THIS.GemsShop.gameObject.SetActive(true);
         }
 
         [UsedImplicitly]

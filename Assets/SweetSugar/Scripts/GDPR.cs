@@ -20,16 +20,16 @@ namespace SweetSugar.Scripts
     
         void Start()
         {
-            Invoke("CheckForGDPR", 1f);
+            //Invoke("CheckForGDPR", 1f);
         }
     
         private void CheckForGDPR()
         {
-            if (PlayerPrefs.GetInt("npa", -1) == -1)
-            {
-                go.gdprObject.SetActive(true);
-                Time.timeScale = 0;
-            }
+            // if (PlayerPrefs.GetInt("npa", -1) == -1)
+            // {
+            //     go.gdprObject.SetActive(true);
+            //     Time.timeScale = 0;
+            // }
         }
 
         public void OnUserClickAccept()

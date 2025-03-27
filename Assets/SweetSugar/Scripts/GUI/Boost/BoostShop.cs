@@ -19,6 +19,7 @@ using SweetSugar.Scripts.Localization;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UomaWeb;
 
 namespace SweetSugar.Scripts.GUI.Boost
 {
@@ -70,7 +71,7 @@ namespace SweetSugar.Scripts.GUI.Boost
             boost.boostIconObject.SetActive(true);
             description.text = boost.GetDescription();
             transform.Find("Image/BuyBoost/Count").GetComponent<TextMeshProUGUI>().text = "x" + boost.count;
-            transform.Find("Image/BuyBoost/Price").GetComponent<TextMeshProUGUI>().text = "" + boost.GemPrices;
+            transform.Find("Image/BuyBoost/Price").GetComponent<TextMeshProUGUI>().text = "" + GameHelper.GetItemPrice(boost.boostType.ToString());
             boostName.text = boost.GetName();
             callback = callbackL;
         }
