@@ -16,6 +16,7 @@ using SweetSugar.Scripts.Core;
 using SweetSugar.Scripts.System;
 using TMPro;
 using UnityEngine;
+using UomaWeb;
 
 namespace SweetSugar.Scripts.GUI.Boost
 {
@@ -73,6 +74,12 @@ namespace SweetSugar.Scripts.GUI.Boost
             }
         }
 
+        private void Update()
+        {
+            if (boostCount != null)
+                boostCount.text = BoostCount().ToString();
+        }
+
         [UsedImplicitly]
         public void ActivateBoost()
         {
@@ -97,9 +104,7 @@ namespace SweetSugar.Scripts.GUI.Boost
             {
                 OpenBoostShop(boostProduct, ActivateBoost);
             }
-
-            if (boostCount != null)
-                boostCount.text = "" + BoostCount();
+            
             ShowPlus(BoostCount() <= 0);
         }
 
@@ -208,8 +213,9 @@ namespace SweetSugar.Scripts.GUI.Boost
 
         private int BoostCount()
         {
-            // Debug.Log("boost count " + PlayerPrefs.GetInt("" + type));
-            return PlayerPrefs.GetInt("" + type);
+            var count = PlayerPrefs.GetInt($"{UomaController.Instance.GameName}-{type.ToString().ToLower()}");
+            //Debug.Log("boost count " + count);
+            return count;
         }
 
         private static void OpenBoostShop(BoostProduct boost, Action callback)

@@ -307,7 +307,7 @@ namespace SweetSugar.Scripts.Core
             yield return UomaController.Instance.BuyGameItem(boostType.ToString(), count, (result) =>
             {
                 SoundBase.Instance.PlayOneShot(SoundBase.Instance.cash);
-                PlayerPrefs.SetInt("" + boostType, result.itemNum);
+                PlayerPrefs.SetInt($"{UomaController.Instance.GameName}-{boostType.ToString().ToLower()}", result.itemNum);
                 PlayerPrefs.SetInt("Gems", result.currencyNum);
                 PlayerPrefs.Save();
                 callback?.Invoke();
@@ -323,7 +323,8 @@ namespace SweetSugar.Scripts.Core
         {
             yield return UomaController.Instance.UseGameItem(boostType.ToString(), (result) =>
             {
-                PlayerPrefs.SetInt("" + boostType, result.itemNum);
+                
+                PlayerPrefs.SetInt($"{UomaController.Instance.GameName}-{boostType.ToString().ToLower()}", result.itemNum);
                 PlayerPrefs.Save();
                 callback?.Invoke();
             });

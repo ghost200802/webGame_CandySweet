@@ -160,6 +160,14 @@ namespace SweetSugar.Scripts.Core
                 {
                     if (activatedBoost != null && gameStatus == GameState.Playing)
                     {
+                        if (activatedBoost.type == BoostType.ExtraMoves)
+                        {
+                            foreach (var item in InGameBoosts)
+                            {
+                                if (item.type == BoostType.ExtraMoves)
+                                    item.LockBoost();
+                            }
+                        }
                         StartCoroutine(InitScript.Instance.SpendBoost(activatedBoost.type, UnLockBoosts));
                     }
                 }
