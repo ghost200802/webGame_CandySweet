@@ -28,6 +28,13 @@ namespace SweetSugar.Scripts.GUI
         public Sprite spriteTime;
         public GameObject[] objects;
 
+        public void OnEnable()
+        {
+            //临时代码
+            LevelManager.THIS.gameStatus = GameState.GameOver;
+            this.gameObject.SetActive(false);
+        }
+
         /// <summary>
         /// Initialization
         /// </summary>
@@ -64,18 +71,22 @@ namespace SweetSugar.Scripts.GUI
         /// </summary>
         public void Close()
         {  
-            var timeBombs = FindObjectsOfType<itemTimeBomb>().Where(i=>i.timer<=0);
-            if(timeBombs.Count() > 0){
-            timeBombs.NextRandom().OnExlodeAnimationFinished += () => LevelManager.THIS.gameStatus = GameState.GameOver;
-            AnimAction(() =>
-            {
-                for (var index = 0; index < timeBombs.Count(); index++)
-                {
-                    var i = timeBombs.ToList()[index];
-                    i.ExlodeAnimation(index != 0,null);
-                }
-            });}
-            else AnimAction(()=>LevelManager.THIS.gameStatus = GameState.GameOver);
+            // var timeBombs = FindObjectsOfType<itemTimeBomb>().Where(i=>i.timer<=0);
+            // if(timeBombs.Count() > 0){
+            // timeBombs.NextRandom().OnExlodeAnimationFinished += () => LevelManager.THIS.gameStatus = GameState.GameOver;
+            // AnimAction(() =>
+            // {
+            //     for (var index = 0; index < timeBombs.Count(); index++)
+            //     {
+            //         var i = timeBombs.ToList()[index];
+            //         i.ExlodeAnimation(index != 0,null);
+            //     }
+            // });}
+            // else AnimAction(()=>LevelManager.THIS.gameStatus = GameState.GameOver);
+            
+            //临时代码
+            LevelManager.THIS.gameStatus = GameState.GameOver;
+            this.gameObject.SetActive(false);
         }
 
         void AnimAction( Action call)
